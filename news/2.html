@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="eng">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIM3Lab</title>
+<link rel="stylesheet" href="../css/defaultaa39.css?ver=2303229">
+<link rel="stylesheet" href="../css/slickaa39.css?ver=2303229">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+<link rel="stylesheet" href="../css/splittingaa39.css?ver=2303229">
+
+
+<script src="../js/jquery-1.12.4.minb519.js?ver=2304171"></script>
+<script src="../js/jquery-migrate-1.4.1.minb519.js?ver=2304171"></script>
+<script src="../js/jquery.menub519.js?ver=2304171"></script>
+<script src="../js/commonb519.js?ver=2304171"></script>
+<script src="../js/wrestb519.js?ver=2304171"></script>
+<script src="../js/placeholders.minb519.js?ver=2304171"></script>
+<script src="../js/slick.minb519.js?ver=2304171"></script>
+<script src="../js/splitting.minb519.js?ver=2304171"></script>
+<script src="../js/jquery.bxsliderb519.js?ver=2304171"></script>
+</head>
+<body>
+
+
+<div id="hd_pop">
+    <h2>팝업레이어 알림</h2>
+
+<span class="sound_only">팝업레이어 알림이 없습니다.</span></div>
+
+<script>
+$(function() {
+    $(".hd_pops_reject").click(function() {
+        var id = $(this).attr('class').split(' ');
+        var ck_name = id[1];
+        var exp_time = parseInt(id[2]);
+        $("#"+id[1]).css("display", "none");
+        set_cookie(ck_name, 1, exp_time, g5_cookie_domain);
+    });
+    $('.hd_pops_close').click(function() {
+        var idb = $(this).attr('class').split(' ');
+        $('#'+idb[1]).css('display','none');
+    });
+    $("#hd").css("z-index", 1000);
+});
+</script>
+<!-- } 팝업레이어 끝 -->
+
+
+<script>
+//스크롤 애니메이션
+$(function(){
+	var $animation_elements = $('.ani');
+	var $window = $(window);
+
+	function check_if_in_view() {
+	  var window_height = $window.height();
+	  var window_top_position = $window.scrollTop();
+	  var window_bottom_position = (window_top_position + window_height);
+
+	  $.each($animation_elements, function() {
+		var $element = $(this);
+		var element_height = $element.outerHeight();
+		var element_top_position = $element.offset().top+ 100;
+		var element_bottom_position = (element_top_position + element_height);
+
+		//check to see if this current container is within viewport
+		if ((element_bottom_position >= window_top_position) &&
+			(element_top_position <= window_bottom_position)) {
+		  $element.addClass('in-view');
+		} else {
+		  //$element.removeClass('in-view');
+		}
+	  });
+	}
+	$window.on('scroll resize', check_if_in_view);
+	$window.trigger('scroll');
+});
+</script>
+
+
+<div id="wrap">
+
+    <header id="header">
+    <div class="nav-container">
+        <div class="nav-content">
+            <!-- Lab Logo and Name -->
+            <div class="header-brand">
+                <a href="../index.html" class="brand-link">
+                    <div class="lab-logo-wrapper">
+                        <span class="lab-logo-text">AIM<sup>3</sup> Lab</span>
+                        <span class="lab-subtitle">Artificial Intelligence for Mathematics, Mechanics, and Modeling Lab</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav id="desktop-nav" class="desktop-navigation">
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+
+                    <li class="nav-dropdown">
+                        <a href="#">Team <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../professor.html">Professor</a></li>
+                            <li><a href="../collaborations.html">Collaborator</a></li>
+                            <li><a href="../members.html">Current Members</a></li>
+
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#">Research <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                                                                                                <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/1.html">Heat Transfer Analysis</a>
+                                    </li>
+                                                                    <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/5.html">Fractional Calculus and Applied Analysis</a>
+                                    </li>
+                                                                    <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/4.html">Nanofluids and its Applications</a>
+                                    </li>
+                                                                                    </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="#">Publication <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../publications.html">Highlighted Publications</a></li>
+                            <li><a href="../publications/journal.html">Journal Articles</a></li>
+                            <li><a href="../publications/conference.html">Conference Papers</a></li>
+                             <li><a href="#">Books</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="../news.html">News</a></li>
+                    <li><a href="../gallery.html">Gallery</a></li>
+
+                    <li><a href="../contact.html" class="nav-contact-btn">Contact</a></li>
+
+                </ul>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Menu -->
+    <div class="mobile-menu" role="navigation">
+        <div class="mobile-menu-header">
+            <div class="mobile-logo">
+                <a href="#">
+                    <span class="mobile-logo-text">AIM<sup>3</sup>Lab</span>
+                </a>
+            </div>
+            <button type="button" class="close-btn" aria-label="Close menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-item">
+                <a href="../index.html" class="mobile-menu-link">Home</a>
+            </div>
+
+            <div class="mobile-menu-item">
+                <h3 class="mobile-menu-title">Team</h3>
+                <ul>
+                    <li><a href="../professor.html">Professor</a></li>
+                    <li><a href="../collaborations.html">Collaborator</a></li>
+                    <li><a href="../members.html">Current Members</a></li>
+
+                </ul>
+            </div>
+
+            <div class="mobile-menu-item">
+                <h3 class="mobile-menu-title">Research</h3>
+                <ul>
+                                                                                                <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/1.html">Heat Transfer Analysis</a>
+                                    </li>
+                                                                    <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/5.html">Fractional Calculus and Applied Analysis</a>
+                                    </li>
+                                                                    <li>
+                                        <!-- Linking to main research page for now -->
+                                        <a href="../research/4.html">Nanofluids and its Applications</a>
+                                    </li>
+                                                                            </ul>
+            </div>
+
+            <div class="mobile-menu-item">
+                <h3 class="mobile-menu-title">Publication</h3>
+                <ul>
+                    <li><a href="../publications.html">Highlighted Publications</a></li>
+                    <li><a href="../publications/journal.html">Journal Articles</a></li>
+                    <li><a href="../publications/conference.html">Conference Papers</a></li>
+                    <li><a href="#">Books</a></li>
+                </ul>
+            </div>
+
+            <div class="mobile-menu-item">
+                <a href="../news.html" class="mobile-menu-link">News</a>
+            </div>
+
+            <div class="mobile-menu-item">
+                <a href="../gallery.html" class="mobile-menu-link">Gallery</a>
+            </div>
+
+            <div class="mobile-menu-item">
+                <a href="../contact.html" class="mobile-contact-btn">Contact Us</a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<script>
+// Mobile menu toggle
+$(document).ready(function() {
+    $('.mobile-menu-btn').click(function() {
+        $('.mobile-menu').addClass('open');
+        $('body').css('overflow', 'hidden');
+    });
+
+    $('.close-btn').click(function() {
+        $('.mobile-menu').removeClass('open');
+        $('body').css('overflow', '');
+    });
+
+    // Close mobile menu on outside click
+    $('.mobile-menu').click(function(e) {
+        if ($(e.target).hasClass('mobile-menu')) {
+            $(this).removeClass('open');
+            $('body').css('overflow', '');
+        }
+    });
+});
+</script>
+
+<style>
+/* Header Styles */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+/* Lab Branding */
+.header-brand {
+    flex-shrink: 0;
+}
+
+.brand-link {
+    text-decoration: none;
+    display: block;
+}
+
+.lab-logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lab-logo-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.lab-logo-text sup {
+    font-size: 16px;
+    color: #00d4ff;
+    font-weight: 700;
+}
+
+.lab-subtitle {
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* Desktop Navigation */
+.desktop-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+.nav-menu > li {
+    position: relative;
+}
+
+.nav-menu > li > a {
+    display: flex;
+    align-items: center;
+    padding: 10px 18px;
+    color: #333;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+
+.nav-menu > li > a i {
+    font-size: 18px;
+    margin-left: 2px;
+    transition: transform 0.3s ease;
+}
+
+.nav-menu > li > a:hover {
+    color: #1a1a2e;
+    background: rgba(136, 2, 40, 0.3);
+}
+
+.nav-menu > li:hover > a i {
+    transform: rotate(180deg);
+}
+
+.nav-contact-btn {
+    background: linear-gradient(135deg, #880228 0%, #1a1a2e 100%);
+    color: #fff !important;
+    padding: 10px 24px !important;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.nav-contact-btn:hover {
+    background: linear-gradient(135deg, #880228 0%, #1a1a2e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(136, 2, 40, 0.3);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    min-width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    list-style: none;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    list-style: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    padding-left: 25px;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #1a1a2e;
+    margin: 3px 0;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: #1a1a2e;
+    border-color: #1a1a2e;
+}
+
+.mobile-menu-btn:hover span {
+    background: #fff;
+}
+
+/* Mobile Sidebar */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 380px;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    z-index: 1002;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow-y: auto;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu.open {
+    right: 0;
+}
+
+.mobile-menu-header {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-logo-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.mobile-logo-text sup {
+    font-size: 15px;
+    color: #00d4ff;
+}
+
+.close-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: #00d4ff;
+    border-color: #00d4ff;
+}
+
+.close-btn span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 2px;
+    background: #fff;
+}
+
+.close-btn span:first-child {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.close-btn span:last-child {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mobile-menu-content {
+    padding: 15px 0;
+}
+
+.mobile-menu-item {
+    padding: 15px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu-link,
+.mobile-menu-title {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0;
+}
+
+.mobile-menu-link {
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-link:hover {
+    color: #00d4ff;
+}
+
+.mobile-menu-title {
+    margin-bottom: 12px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mobile-menu-item ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-menu-item ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    padding: 6px 0;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-item ul li a:hover {
+    color: #00d4ff;
+    padding-left: 10px;
+}
+
+.mobile-contact-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.mobile-contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 1080px) {
+    .desktop-navigation {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 20px;
+    }
+
+    .nav-content {
+        height: 70px;
+    }
+
+    .lab-logo-text {
+        font-size: 24px;
+    }
+
+    .lab-logo-text sup {
+        font-size: 14px;
+    }
+
+    .lab-subtitle {
+        font-size: 9px;
+    }
+
+    .mobile-menu {
+        width: 85%;
+        right: -85%;
+    }
+
+    .mobile-menu.open {
+        right: 0;
+    }
+
+    .mobile-menu-header {
+        padding: 20px;
+    }
+
+    .mobile-menu-item {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lab-logo-text {
+        font-size: 20px;
+    }
+
+    .lab-logo-text sup {
+        font-size: 12px;
+    }
+
+    .lab-subtitle {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-menu-btn span {
+        width: 18px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
+
+
+<!-- Hero Section -->
+<section class="profile-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="page-title">News & Notices</h1>
+        <p class="page-subtitle">
+                            Research Excellence Professor Award
+                    </p>
+    </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="news-section">
+    <div class="container mx-auto px-4 lg:px-0 max-w-6xl">
+
+
+            <div class="detail-layout animate-fade-in">
+
+                <!-- Sidebar Navigation (Left) -->
+                <aside class="sidebar-nav">
+                    <div class="sidebar-inner">
+                        <h3 class="sidebar-title">Recent Updates</h3>
+                        <ul class="topic-menu">
+                            <li>
+                                <a href="../news.html" class="topic-link ">
+                                    <i class="ri-grid-fill"></i> View All News
+                                </a>
+                            </li>
+                                                                                                <li>
+                                        <a href="../news/5.html"
+                                           class="topic-link ">
+                                            <i class="ri-arrow-right-s-line"></i>
+                                            <span class="truncate">World Top 2% Scientists [for five consec...</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="../news/4.html"
+                                           class="topic-link ">
+                                            <i class="ri-arrow-right-s-line"></i>
+                                            <span class="truncate">Highly Ranked Scholar – Prior Five Years...</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="../news/2.html"
+                                           class="topic-link active">
+                                            <i class="ri-arrow-right-s-line"></i>
+                                            <span class="truncate">Research Excellence Professor Award</span>
+                                        </a>
+                                    </li>
+                                                                    <li>
+                                        <a href="../news/3.html"
+                                           class="topic-link ">
+                                            <i class="ri-arrow-right-s-line"></i>
+                                            <span class="truncate">Pre-PhD Quality Research Award</span>
+                                        </a>
+                                    </li>
+                                                                                    </ul>
+                    </div>
+                </aside>
+
+                <!-- Detail Content (Right) -->
+                <div class="detail-content">
+                    <a href="../news.html" class="back-link">
+                        <i class="ri-arrow-left-line"></i> Back to list
+                    </a>
+
+                    <!-- Header Info -->
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
+                            bg-yellow-100 text-yellow-800
+
+                            ">
+                            Award
+                        </span>
+                        <span class="text-sm text-gray-500 border-l border-gray-300 pl-3">
+                            January 01, 2024
+                        </span>
+                    </div>
+
+                    <h2 class="detail-title">Research Excellence Professor Award</h2>
+
+                                            <div class="detail-image-wrapper">
+                            <img src="../storage/news/k70zBP1WghFDsvoyS3DLomLvmP5IY7CEONxtQdKn.png" alt="Research Excellence Professor Award">
+                        </div>
+
+                    <div class="detail-body prose">
+                        In 2024, I was honored with the Research Excellence Professor Award from Sejong University, Seoul, Republic of Korea, in recognition of distinguished research achievements.
+                    </div>
+                </div>
+            </div>
+
+
+    </div>
+</section>
+
+<style>
+/* --- Hero Section --- */
+.profile-hero {
+    position: relative;
+    height: 350px;
+    background: url('../images/sejong-banner.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+}
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+.hero-content {
+    position: relative; text-align: center; color: #fff; z-index: 10;
+}
+.page-title {
+    font-size: 42px; font-weight: 700; margin-bottom: 10px;
+}
+.page-subtitle {
+    font-size: 18px; opacity: 0.9; font-weight: 400;
+}
+
+/* --- Layout Structure --- */
+.news-section {
+    padding: 80px 0;
+    background-color: #fff;
+    min-height: 60vh;
+}
+
+/* --- List View (Grid) --- */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+.news-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    border-color: #BB092C;
+}
+
+/* Card Images */
+.card-image {
+    height: 180px; /* Fixed height for consistency */
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.placeholder-img {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #ddd; font-size: 3rem;
+}
+
+.card-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+}
+.card-overlay span {
+    color: #fff; font-weight: 600; border: 1px solid #fff; padding: 5px 15px; border-radius: 20px;
+}
+.news-card:hover .card-overlay { opacity: 1; }
+
+.card-badge {
+    position: absolute; top: 10px; right: 10px;
+    padding: 4px 10px; border-radius: 4px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fff;
+    z-index: 2;
+}
+.card-badge.general { background: #007bff; }
+.card-badge.award { background: #ffc107; color: #333; }
+.card-badge.notice { background: #dc3545; }
+
+.card-text {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-meta {
+    font-size: 12px; font-weight: 700; color: #BB092C; margin-bottom: 8px; display: block;
+}
+
+.card-title {
+    font-size: 18px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; transition: color 0.3s; line-height: 1.4;
+}
+
+.news-card:hover .card-title {
+    color: #BB092C;
+}
+
+.card-desc {
+    font-size: 14px; color: #666; line-height: 1.6;
+}
+
+/* --- Detail View --- */
+.detail-layout {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+/* Sidebar */
+.sidebar-nav {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar-inner {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #eee;
+}
+
+.sidebar-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #ddd;
+}
+
+.topic-menu {
+    list-style: none; padding: 0; margin: 0;
+}
+
+.topic-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 15px;
+    color: #555; text-decoration: none; font-size: 14px;
+    border-radius: 6px; transition: all 0.2s; margin-bottom: 5px;
+}
+
+.topic-link:hover {
+    background: #fff; color: #BB092C; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.topic-link.active {
+    background: #BB092C; color: #fff;
+}
+
+/* Content */
+.detail-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.back-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 14px; color: #888; text-decoration: none; margin-bottom: 20px;
+}
+.back-link:hover { color: #BB092C; }
+
+.detail-title {
+    font-size: 32px; font-weight: 800; color: #1a1a2e; margin-bottom: 25px; line-height: 1.3;
+}
+
+/* Detail Image - Fixed Short Height */
+.detail-image-wrapper {
+    width: 100%;
+    height: 400px; /* Limits the height so it doesn't take up the whole screen */
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+}
+
+.detail-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the area without stretching */
+    display: block;
+}
+
+.detail-body {
+    font-size: 16px; line-height: 1.8; color: #444;
+}
+
+.empty-state {
+    grid-column: 1 / -1; text-align: center; padding: 50px; color: #999;
+}
+.empty-state i { font-size: 40px; display: block; margin-bottom: 10px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .detail-layout { flex-direction: column; }
+    .sidebar-nav { width: 100%; position: static; margin-bottom: 40px; }
+}
+</style>
+
+
+    <footer id="footer">
+    <div class="footer-container">
+        <!-- Main Footer Content -->
+        <div class="footer-main">
+            <div class="footer-grid">
+                <!-- Lab Info Section -->
+                <div class="footer-section lab-info">
+                    <div class="footer-logo">
+                        <a href="#">
+                            <span class="logo-text">AIM<sup>3</sup>Lab</span>
+                        </a>
+                    </div>
+                    <p class="lab-tagline"> Artificial Intelligence for Mathematics, Mechanics, and Modeling Lab</p>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3 class="footer-heading">Research</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Heat Transfer Analysis</a></li>
+                        <li><a href="#">Stretchable Platforms</a></li>
+                        <li><a href="#">Hybrid Nanofluids technology</a></li>
+                    </ul>
+                </div>
+
+                <!-- Team Links -->
+                <div class="footer-section">
+                    <h3 class="footer-heading">Team</h3>
+                    <ul class="footer-links">
+                        <li><a href="../professor.html">Professor</a></li>
+                        <li><a href="../collaborations.html">Collaborator</a></li>
+                        <li><a href="../contact.html">Join Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="footer-section contact-info">
+                    <h3 class="footer-heading">Contact</h3>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <i class="ri-map-pin-line"></i>
+                            <div>
+                                <p><strong>Sejong University</strong></p>
+                                <p>209, Neungdong-ro, Gwangjin-gu,</p>
+                                <p>Seoul, Republic of Korea</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-mail-line"></i>
+                            <a href="mailto:nehadali199@yahoo.com">nehadali199@yahoo.com</a>
+                        </div>
+                        <!-- <div class="contact-item">
+                            <i class="ri-phone-line"></i>
+                            <a href="tel:+82-2-xxxx-xxxx">+82-2-xxxx-xxxx</a>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p class="copyright">
+                    © <script>document.write(new Date().getFullYear())</script> AIM<sup>3</sup> Laboratory. All rights reserved.
+                </p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="#">Terms of Use</a>
+                    <span class="separator">|</span>
+                    <a href="#">Site Map</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* Footer Styles */
+#footer {
+    background: linear-gradient(135deg, #e60f0f 0%, #062b70 100%);
+    color: #e60f0f;
+    padding: 0;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Main Footer */
+.footer-main {
+    padding: 60px 40px 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 50px;
+}
+
+/* Lab Info Section */
+.footer-section.lab-info {
+    max-width: 350px;
+}
+
+.footer-logo {
+    margin-bottom: 20px;
+}
+
+.footer-logo .logo-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.footer-logo .logo-text sup {
+    font-size: 18px;
+    color: #00d4ff;
+}
+
+.lab-tagline {
+    font-size: 14px;
+    color: #b8b8b8;
+    line-height: 1.6;
+    margin-bottom: 25px;
+
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e4e4e4;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-icon:hover {
+    background: #00d4ff;
+    color: #1a1a2e;
+    border-color: #00d4ff;
+    transform: translateY(-3px);
+}
+
+/* Footer Sections */
+.footer-heading {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: #00d4ff;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #b8b8b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #00d4ff;
+    transform: translateX(5px);
+}
+
+/* Contact Section */
+.contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #b8b8b8;
+}
+
+.contact-item i {
+    font-size: 20px;
+    color: #00d4ff;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.contact-item p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.contact-item strong {
+    color: #fff;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.contact-item a {
+    color: #b8b8b8;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: #00d4ff;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.copyright {
+    margin: 0;
+    font-size: 14px;
+    color: #b8b8b8;
+}
+
+.copyright sup {
+    color: #00d4ff;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom-links a {
+    color: #b8b8b8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: #00d4ff;
+}
+
+.footer-bottom-links .separator {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-section.contact-info {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        padding: 40px 20px 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-section.lab-info {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        padding: 20px;
+    }
+
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-bottom-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-logo .logo-text {
+        font-size: 28px;
+    }
+
+    .footer-heading {
+        font-size: 14px;
+    }
+
+    .social-links {
+        justify-content: flex-start;
+    }
+
+    .footer-bottom-links {
+        font-size: 12px;
+        gap: 10px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .social-icon,
+    .footer-links a {
+        transition: none;
+    }
+}
+</style>
+</div>
+
+<script> Splitting(); </script>
+
+
+<script>
+$(function() {
+    font_resize("container", get_cookie("ck_font_resize_rmv_class"), get_cookie("ck_font_resize_add_class"));
+});
+</script>
+
+</body>
+</html>

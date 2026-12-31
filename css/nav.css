@@ -1,0 +1,102 @@
+#header{position: absolute; top: 0; left: 0; width: 100%; z-index: 21;}
+#header .nav{display: flex; justify-content: space-between; align-items: center; max-width: 1700px; margin: 0 auto; width: 90%; height: 100px;}
+#header .nav .h_logo{position: relative;height:100%; color: #fff; display: flex; justify-content: center; align-items: center;}
+#header .nav .h_logo > a{display: inline-block; width:330px; height:60px; overflow: hidden; background-image: url('../images/sejong_University_Logo.avif'); background-repeat: no-repeat; background-position: 0 0; transition: all .3s; background-size: contain;}
+#header .nav .h_logo ul{display: flex; align-items: center;}
+#header .nav .h_logo ul li h1{font-family:'Open Sans', sans-serif; font-size: 60px; text-shadow: 5px 4px 0 #21a6bc;}
+#header .nav .h_logo ul li p{font-family:'Open Sans', sans-serif; margin: 2px 0 0 15px; padding-left: 15px; font-size: 11px; line-height: 13px; border-left: 1px solid rgba(255,255,255,.3);}
+
+#cssmenu > ul{display: flex;}
+#cssmenu > ul > li{position: relative;}
+#cssmenu > ul > li > a{display: block; line-height: 100px; padding: 0 33px; font-size:20px; font-weight:600; color: #fff; transition: all .6s;}
+#cssmenu > ul > li > a.active{font-weight: bold;}
+#cssmenu > ul > li > ul{position: absolute; top: 100px; background:rgb(0 0 0 / 65%); opacity: 0; box-shadow: 10px 10px 15px 0 rgba(0,0,0,.1); left: 50%; transform: translateX(-50%); transition: all .6s;}
+#cssmenu > ul > li > ul > li{height: 0;}
+#cssmenu > ul > li > ul > li > a{display: block; width: 210px; padding: 20px 0; text-align: center; font-size: 16px; color:rgba(255,255,255,.7); border-bottom: 1px solid rgba(255,255,255,.1); transition: all .6s;}
+
+
+#cssmenu > ul > li:hover > a{color: #cd3b4f;}
+#cssmenu > ul > li:hover > ul{opacity: 1; }
+#cssmenu > ul > li:hover > ul::before{content: ''; position: absolute; top: -2px; left: 0; width: 100%; height: 2px; background: #cd3b4f; animation: strach .5s;}
+#cssmenu > ul > li:hover > ul > li{height: auto;}
+#cssmenu > ul > li > ul > li > a:hover{color:#fff; background:#000; text-decoration: underline;}
+@keyframes strach {
+  0% {transform: scaleX(0);}
+  100% {transform: scaleX(1);}
+}
+
+
+
+
+#header.fixed{position: fixed; top: 0; left: 0; background: #fff; border-bottom: none; box-shadow: 0 25px 25px 0 rgba(0,0,0,.1);}
+#header.fixed .nav .h_logo ul li h1{color: #21a6bc; text-shadow: 5px 4px 0 #000;}
+#header.fixed .nav .h_logo ul li p{margin: 4px 0 0 15px; color: #888; border-color: #eee;}
+#header.fixed #cssmenu > ul > li > ul{background:#fff;}
+#header.fixed #cssmenu > ul > li > ul > li > a{color:rgba(0,0,0,.7);}
+#header.fixed #cssmenu > ul > li > a{color: #333; transition: all .6s;}
+#header.fixed #cssmenu > ul > li > a.active{color: #cd3b4f;}
+#header.fixed #cssmenu > ul > li > a:hover{color: #cd3b4f;}		
+#header.fixed .nav .h_logo > a{background-image: url('../images/sejong_University_Logo.avif'); background-repeat: no-repeat; background-position: 0 0;}	
+
+#header.fixed #cssmenu > ul > li:hover > ul::before{background: #cd3b4f;}
+#header.fixed #cssmenu > ul > li > ul > li > a:hover{color#cd3b4f; background:#fff;}
+
+#header.fixed .mobileMenu img.mMenu-w{opacity:0;}
+#header.fixed .mobileMenu img.mMenu-c{opacity:1;}
+                                                                                                  
+
+#header:hover{background:#fff;}	
+#header:hover .nav .h_logo ul li h1{color: #21a6bc; text-shadow: 5px 4px 0 #000;}
+#header:hover .nav .h_logo ul li p{margin: 4px 0 0 15px; color: #888; border-color: #eee;}
+#header:hover #cssmenu > ul > li > ul{background:#fff;}
+#header:hover #cssmenu > ul > li > ul > li > a{color:rgba(0,0,0,.7);}
+#header:hover #cssmenu > ul > li > a{color: #333;}
+#header:hover #cssmenu > ul > li > a.active{color: #cd3b4f;}
+#header:hover #cssmenu > ul > li > a:hover{color: #cd3b4f;}		
+#header:hover .nav .h_logo > a{background-image: url('../images/sejong_University_Logo.avif'); background-repeat: no-repeat; background-position: 0 0;}	
+
+#header:hover #cssmenu > ul > li:hover > ul::before{background: #cd3b4f;}
+#header:hover #cssmenu > ul > li > ul > li > a:hover{color:#cd3b4f; background:#fff;}
+
+#header:hover .mobileMenu img.mMenu-w{opacity:0;}
+#header:hover .mobileMenu img.mMenu-c{opacity:1;}
+
+
+/*모바일메뉴*/
+.mobileMenu{display: none; position: absolute; top: 50%; right: 20px; transform: translateY(-50%); width: 20px; height: 16px;}
+#header .mobileMenu img{position: absolute; transition: all .6s;}
+#header .mobileMenu img.mMenu-w{opacity:1;}
+#header .mobileMenu img.mMenu-c{opacity:0;}
+#gnbM{position: absolute; top: 0; right: -280px; width: 280px; padding-top: 80px; background: #062b70; z-index:99999; box-shadow: 20px 20px 20px 0 rgba(0,0,0,1);}
+#gnbM .mobileMenuXbt{position:absolute; top: 32px; right:20px;}
+#gnbM .gnbDiv a{display:block}
+#gnbM .gnbDiv .one{padding:15px 20px; font-size:15px; color:#fff; font-weight: bold;}
+#gnbM .gnbDiv .one.on{color:#fff;}
+#gnbM .gnbDiv .two{padding:15px 20px; border-bottom:1px solid #d9d9d9;background:#f9f9f9;}
+#gnbM .gnbDiv .two .twoD{font-size:14px; color:#464646; padding:10px;}
+#gnbM .gnbDiv .two .thr{padding:15px 15px 5px; border-bottom:1px solid #d9d9d9; background:#f7f7f7;}
+#gnbM .gnbDiv .two .thr .thrD{font-size:13px; color:#777; margin-bottom:10px;}
+#gnbM .mogobu ul li{padding: 5px 15px; text-align: center;}
+#gnbM .mogobu ul li a{display: block; padding: 10px 20px; color: #fff; border: 1px solid rgba(255,255,255,.4);}
+.dimdBg{display:none; position:absolute; top:0; left:0; width:100%; height:60px; background:rgba(0,0,0,0.5); z-index:999;}
+.dimdBg.on{display: block;}
+
+
+@media (max-width: 1400px){
+	#cssmenu > ul > li > a{padding: 0 20px; font-size:19px;}
+	#cssmenu > ul > li > ul > li > a{width:185px; font-size:15px;}
+	#header .nav .h_logo > a{width:280px; height: 60px;}
+}
+@media (max-width:1080px){
+	#header .nav{height: 80px; line-height: 80px;}
+	#cssmenu{display: none}
+	.mobileMenu{display: block;}
+    /* h1.pc-menu{width: 45px; height: 45px;} */
+}
+@media (max-width: 640px){
+	#header .nav{height: 65px; line-height: 65px;}
+	#gnbM{padding-top: 65px;}	 
+	#header .nav .h_logo > a{width:200px; height: 60px;}
+	#gnbM .mobileMenuXbt{top: 25px;}
+	#gnbM .mobileMenuXbt img{width: 20px;}
+}
