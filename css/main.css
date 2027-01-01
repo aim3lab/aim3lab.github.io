@@ -201,7 +201,7 @@ h2.mtit{position:relative; font-size:54px; font-weight:700; color:#385368; text-
 
 
 /* ---------------------------------- 뉴스 ---------------------------------- */
-#mNews{position:relative; width: 100%; height:100%; min-height:600px; padding:130px 0; overflow:hidden; background:url("../images/main/news_bg.jpg") no-repeat 50% 0; background-size:cover; display: flex; justify-content: center; align-items: center;}
+#mNews{position:relative; width: 100%; height:100%; min-height:600px; padding:130px 0; overflow:hidden; background:#fff; display: flex; justify-content: center; align-items: center;}
 .mNews_wr{width: 70%; position: relative; display: flex; flex-direction: column; align-items: stretch; z-index: 10;}
 #mNews .n-tit{text-align: center;}
 #mNews ul.mN-list{position: relative; background: #fff; box-shadow: 10px 5px 20px 8px rgb(229 229 229 / 90%);}
