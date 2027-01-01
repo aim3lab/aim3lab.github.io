@@ -1,6 +1,7 @@
 // Paper lists on publications.html and publications/journal.html, ten at a time.
 // #pub-results says what to show: data-source (the file to load), data-label,
-// and data-covers on lists with front-page pictures.
+// and data-covers on lists with front-page pictures (the Highlighted page).
+// publications.html?list=top10 shows the papers in "top10_journals" instead.
 // The page, year and search are kept in the URL.
 (function () {
     var PER_PAGE = 10;
@@ -11,7 +12,24 @@
     var year = document.getElementById('pub-year');
     var search = document.getElementById('pub-search');
     var covers = 'covers' in list.dataset;
+    var top10 = covers && new URLSearchParams(location.search).get('list') === 'top10';
+    var source = top10 ? 'data/publications.json' : list.dataset.source;
+    var label = top10 ? 'papers' : list.dataset.label;
     var papers = [];
+
+    document.querySelectorAll('[data-list]').forEach(function (node) {
+        var on = (node.dataset.list === 'top10') === top10;
+        if (node.tagName === 'A') node.classList.toggle('active', on);
+        else node.hidden = !on;
+    });
+
+    function journal(p) {
+        return p.venue.replace(/\s*[\d(].*$/, '');
+    }
+
+    function key(name) {
+        return name.toLowerCase().replace(/&/g, 'and').normalize('NFKD').replace(/[^a-z0-9]/g, '');
+    }
 
     function el(tag, className, text) {
         var node = document.createElement(tag);
@@ -31,7 +49,7 @@
         } else {
             box.className += ' pub-cover-card';
             box.setAttribute('aria-hidden', 'true');
-            box.appendChild(el('span', 'cover-journal', p.venue.replace(/\s*[\d(].*$/, '')));
+            box.appendChild(el('span', 'cover-journal', journal(p)));
             box.appendChild(el('span', 'cover-title', p.title));
             box.appendChild(el('span', 'cover-year', String(p.year)));
         }
@@ -50,7 +68,7 @@
         var meta = details.appendChild(el('div', 'pub-meta'));
         meta.appendChild(el('span', 'pub-authors', p.authors));
         var venue = meta.appendChild(el('span', 'pub-journal', p.venue + ', ' + p.year));
-        venue.appendChild(el('span', 'pub-q1', covers ? 'Cited ' + p.cited + ' times' : 'Q1'));
+        venue.appendChild(el('span', 'pub-q1', top10 ? 'Top 10%' : covers ? 'Cited ' + p.cited + ' times' : 'Q1'));
         return box;
     }
 
@@ -61,6 +79,7 @@
 
     function url(s) {
         var q = new URLSearchParams();
+        if (top10) q.set('list', 'top10');
         if (s.q) q.set('q', s.q);
         if (s.year) q.set('year', s.year);
         if (s.page > 1) q.set('page', s.page);
@@ -100,7 +119,7 @@
         list.textContent = '';
         found.slice(start, start + PER_PAGE).forEach(function (p) { list.appendChild(card(p)); });
         count.textContent = found.length
-            ? 'Showing ' + (start + 1) + '–' + Math.min(start + PER_PAGE, found.length) + ' of ' + found.length + ' ' + list.dataset.label
+            ? 'Showing ' + (start + 1) + '–' + Math.min(start + PER_PAGE, found.length) + ' of ' + found.length + ' ' + label
             : 'No papers match your search.';
 
         pager.textContent = '';
@@ -121,11 +140,15 @@
         render();
     }
 
-    fetch(list.dataset.source, { cache: 'no-cache' }).then(function (r) {
+    fetch(source, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
     }).then(function (data) {
         papers = data.papers || data;
+        if (top10) {
+            var names = data.top10_journals.map(key);
+            papers = papers.filter(function (p) { return names.indexOf(key(journal(p))) >= 0; });
+        }
         var years = {};
         papers.forEach(function (p) { years[p.year] = true; });
         Object.keys(years).sort().reverse().forEach(function (y) { year.appendChild(new Option(y, y)); });
