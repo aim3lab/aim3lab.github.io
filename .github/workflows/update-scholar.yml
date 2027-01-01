@@ -1,4 +1,4 @@
-name: Update Google Scholar data
+name: Update publications
 
 on:
   schedule:
@@ -13,8 +13,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Refresh professor.html
+      - uses: actions/checkout@v5
+      - name: Look for new Q1 papers
         run: python3 scripts/update_scholar.py
       - name: Publish if something changed
         env:
@@ -23,7 +23,7 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update Google Scholar data"
+          git commit -am "Add new publications"
           git push
           # Pushes made by a workflow do not rebuild the site on their own.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
