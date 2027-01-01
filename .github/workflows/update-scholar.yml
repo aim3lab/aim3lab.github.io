@@ -1,0 +1,29 @@
+name: Update Google Scholar data
+
+on:
+  schedule:
+    - cron: "23 20 * * 0"   # Mondays 05:23 in Seoul
+  workflow_dispatch:         # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh professor.html
+        run: python3 scripts/update_scholar.py
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Google Scholar data"
+          git push
+          # Pushes made by a workflow do not rebuild the site on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
