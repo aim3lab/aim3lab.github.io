@@ -1,0 +1,3 @@
+# YouTube videos for the gallery. One per line: link | title
+# Example: https://www.youtube.com/watch?v=VIDEO_ID | Lab tour 2027
+# Short mp4 files (under 25 MB) can be uploaded to this folder instead.
