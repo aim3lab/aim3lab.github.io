@@ -36,7 +36,7 @@ span.view a:hover{color: #880228;}
 
 /* 슬라이드 */
 #mVisual .fade{z-index: -10000; position: relative; width: 100%;}
-#mVisual .mv1{background: url(../images/banner_1.png) 100% no-repeat; background-size: cover; height: 790px;}
+#mVisual .mv1{position: relative; overflow: hidden; background: #00041a; height: 790px; container-type: size;} #mVisual .mv1::before{content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: max(100cqw, 177.78cqh); aspect-ratio: 16/9; background: radial-gradient(closest-side, #00041a 82%, rgba(0,4,26,0)) 0 38.5%/43% 33% no-repeat, url(../images/1798827310757_image.png) 0 0/100% 100% no-repeat;} #mVisual .mv1::after{content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,4,26,.75) 0%, rgba(0,4,26,.45) 55%, rgba(0,4,26,0) 85%);}
 #mVisual .m-indi{display: flex; gap: 20px; padding-top: 70px;} 
 #mVisual .m-indi img{cursor: pointer;}
 
