@@ -1,5 +1,7 @@
-// Journal list on publications/journal.html: loads data/publications.json and
-// shows it ten papers at a time. The page, year and search are kept in the URL.
+// Paper lists on publications.html and publications/journal.html, ten at a time.
+// #pub-results says what to show: data-source (the file to load), data-label,
+// and data-covers on lists with front-page pictures.
+// The page, year and search are kept in the URL.
 (function () {
     var PER_PAGE = 10;
     var SCHOLAR = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NFs0EPsAAAAJ&citation_for_view=NFs0EPsAAAAJ:';
@@ -8,6 +10,7 @@
     var count = document.getElementById('pub-count');
     var year = document.getElementById('pub-year');
     var search = document.getElementById('pub-search');
+    var covers = 'covers' in list.dataset;
     var papers = [];
 
     function el(tag, className, text) {
@@ -17,8 +20,28 @@
         return node;
     }
 
+    // The paper's front page, or a title card when the page may not be reproduced
+    function cover(p) {
+        var box = el('div', 'pub-cover');
+        if (p.image) {
+            var img = box.appendChild(el('img'));
+            img.src = p.image;
+            img.alt = 'Front page';
+            img.loading = 'lazy';
+        } else {
+            box.className += ' pub-cover-card';
+            box.setAttribute('aria-hidden', 'true');
+            box.appendChild(el('span', 'cover-journal', p.venue.replace(/\s*[\d(].*$/, '')));
+            box.appendChild(el('span', 'cover-title', p.title));
+            box.appendChild(el('span', 'cover-year', String(p.year)));
+        }
+        return box;
+    }
+
     function card(p) {
         var box = el('div', 'pub-card');
+        if (p.anchor) box.id = p.anchor;
+        if (covers) box.appendChild(cover(p));
         var details = box.appendChild(el('div', 'pub-details'));
         var link = details.appendChild(el('h3', 'pub-title')).appendChild(el('a', '', p.title));
         link.href = p.doi || SCHOLAR + p.id;
@@ -27,7 +50,7 @@
         var meta = details.appendChild(el('div', 'pub-meta'));
         meta.appendChild(el('span', 'pub-authors', p.authors));
         var venue = meta.appendChild(el('span', 'pub-journal', p.venue + ', ' + p.year));
-        venue.appendChild(el('span', 'pub-q1', 'Q1'));
+        venue.appendChild(el('span', 'pub-q1', covers ? 'Cited ' + p.cited + ' times' : 'Q1'));
         return box;
     }
 
@@ -77,7 +100,7 @@
         list.textContent = '';
         found.slice(start, start + PER_PAGE).forEach(function (p) { list.appendChild(card(p)); });
         count.textContent = found.length
-            ? 'Showing ' + (start + 1) + '–' + Math.min(start + PER_PAGE, found.length) + ' of ' + found.length + ' Q1 papers'
+            ? 'Showing ' + (start + 1) + '–' + Math.min(start + PER_PAGE, found.length) + ' of ' + found.length + ' ' + list.dataset.label
             : 'No papers match your search.';
 
         pager.textContent = '';
@@ -98,21 +121,20 @@
         render();
     }
 
-    fetch('../data/publications.json', { cache: 'no-cache' }).then(function (r) {
+    fetch(list.dataset.source, { cache: 'no-cache' }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
     }).then(function (data) {
-        papers = data.papers;
-        var seen = {};
-        papers.forEach(function (p) {
-            if (seen[p.year]) return;
-            seen[p.year] = true;
-            year.appendChild(new Option(p.year, p.year));
-        });
+        papers = data.papers || data;
+        var years = {};
+        papers.forEach(function (p) { years[p.year] = true; });
+        Object.keys(years).sort().reverse().forEach(function (y) { year.appendChild(new Option(y, y)); });
         year.addEventListener('change', filter);
         search.addEventListener('input', filter);
         window.addEventListener('popstate', render);
         render();
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - 110);
     }).catch(function () {
         count.textContent = 'The paper list could not be loaded. Please use the Google Scholar link below.';
     });
