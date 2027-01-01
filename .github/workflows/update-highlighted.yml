@@ -1,0 +1,30 @@
+name: Update highlighted papers
+
+on:
+  workflow_dispatch:   # run by hand after changing data/highlighted.json
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Add links and front pages
+        run: python3 scripts/update_highlighted.py
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data storage
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update highlighted papers"
+          git pull --rebase
+          git push
+          # Pushes made by a workflow do not rebuild the site on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
