@@ -12,7 +12,8 @@
     var year = document.getElementById('pub-year');
     var search = document.getElementById('pub-search');
     var covers = 'covers' in list.dataset;
-    var top10 = covers && new URLSearchParams(location.search).get('list') === 'top10';
+    var top10 = covers && !!document.querySelector('a[data-list="top10"]') &&
+        new URLSearchParams(location.search).get('list') === 'top10';
     var source = top10 ? 'data/publications.json' : list.dataset.source;
     var label = top10 ? 'papers' : list.dataset.label;
     var papers = [];
