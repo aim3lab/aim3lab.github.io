@@ -740,7 +740,7 @@ $(document).ready(function() {
                                         <div class="member-card">
                         <div class="card-header">
                             <div class="member-image-wrapper">
-                                                                    <img src="storage/team/2EBzQHoImxQdx7Y5LRfNZYmVuwM7kOv71asgCqQG.jpg" alt="Adnan Ashique" class="member-image">
+                                                                    <img src="storage/team/picture.jpg" alt="Adnan Ashique" class="member-image photo-adnan">
                                                                 <div class="image-overlay">
                                     <div class="social-links">
                                                                                 <a href="mailto:adnanashique1@gmail.com" aria-label="Email" class="social-icon">
@@ -947,6 +947,19 @@ $(document).ready(function() {
 
 .member-card:hover .member-image {
     transform: scale(1.05);
+}
+
+/* picture.jpg is a photo of a printed card: straighten it and hide the white border */
+.member-image.photo-adnan {
+    top: -2.94%; left: -4.64%;
+    width: 111.51%; height: 116.25%;
+    max-width: none;
+    transform: rotate(-1.1deg);
+    filter: brightness(1.03) contrast(1.08);
+}
+
+.member-card:hover .member-image.photo-adnan {
+    transform: rotate(-1.1deg) scale(1.05);
 }
 
 /* Image Overlay */
