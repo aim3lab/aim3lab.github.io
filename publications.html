@@ -884,7 +884,12 @@ $(document).ready(function() {
     <!-- 1. Highlighted Section -->
                     <section class="mb-5 animate-fade-in">
             <h2 class="pub-heading">Highlighted Publications</h2>
-            <p class="pub-count">Prof. Nehad Ali Shah's most cited work: the top 10% of his publications by Google Scholar citations, as of January 1, 2027.</p>
+            <nav class="pub-tabs pub-lists" aria-label="Highlighted lists">
+                <a href="publications.html" data-list="cited" class="active">Most cited (top 10%)</a>
+                <a href="publications.html?list=top10" data-list="top10">Top 10% journals (WoS)</a>
+            </nav>
+            <p class="pub-count" data-list="cited">Prof. Nehad Ali Shah's most cited work: the top 10% of his publications by Google Scholar citations, as of January 1, 2027.</p>
+            <p class="pub-count" data-list="top10" hidden>Prof. Nehad Ali Shah's papers in journals ranked in the top 10% of their Web of Science category (Journal Citation Reports, 2025 JIF percentile of 90 or higher).</p>
             <div class="pub-filters">
                 <input type="search" id="pub-search" placeholder="Search title, author or journal" aria-label="Search papers">
                 <select id="pub-year" aria-label="Filter by year"><option value="">All years</option></select>
@@ -897,51 +902,6 @@ $(document).ready(function() {
                 <a href="https://scholar.google.com/citations?user=NFs0EPsAAAAJ&amp;hl=en" target="_blank" rel="noopener" style="color: #BB092C;">Google Scholar</a>.
             </p>
             <script src="js/publications.js"></script>
-
-            <h2 class="pub-heading" style="margin-top: 64px;">Selected Recent Papers</h2>
-            <div class="pub-list">
-                                    <div class="pub-card" style="display: flex; gap: 20px; margin-bottom: 20px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-    <div class="pub-img" style="flex-shrink: 0; width: 150px;">
-                    <img src="storage/papers/pmuHT4T3SrunFqB9aGZSpvIopMil8ciPxyBZoqre.png" alt="Figure" style="width: 100%; border-radius: 4px;">
-            </div>
-    <div class="pub-details" style="flex: 1;">
-        <h3 class="pub-title" style="margin: 0 0 10px; font-size: 1.1rem; font-weight: 600;">
-            "Neural and neuro-fuzzy simulation of mixed convective Carreau blood nanofluid flow with magnesium oxide nanoparticles"
-        </h3>
-        <div class="pub-meta" style="margin-bottom: 10px; font-size: 0.9rem; color: #666;">
-            <span class="pub-authors" style="display: block; margin-bottom: 5px;">
-                Rehman, S., Farooq, A., Shah, M. H., Kouki, M., &amp; Shah, N. A.
-            </span>
-            <span class="pub-journal" style="font-style: italic; color: #000;">
-                Case Studies in Thermal Engineering
-            </span>
-        </div>
-                    <a href="https://www.sciencedirect.com/science/article/pii/S2214157X25013279?via%3Dihub" target="_blank" class="pub-link-btn" style="display: inline-flex; align-items: center; gap: 5px; color: #0056b3; text-decoration: none; font-weight: 500;">
-                <i class="ri-links-line"></i> LINK
-            </a>
-            </div>
-</div>                                    <div class="pub-card" style="display: flex; gap: 20px; margin-bottom: 20px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-    <div class="pub-img" style="flex-shrink: 0; width: 150px;">
-                    <img src="storage/papers/U42DkZBoLtbCeHbNkd4iLDAyupvBfYlhXDYMYZrB.jpg" alt="Figure" style="width: 100%; border-radius: 4px;">
-            </div>
-    <div class="pub-details" style="flex: 1;">
-        <h3 class="pub-title" style="margin: 0 0 10px; font-size: 1.1rem; font-weight: 600;">
-            "A comprehensive review on geometric variations in fin configurations: Experimental and mathematical studies"
-        </h3>
-        <div class="pub-meta" style="margin-bottom: 10px; font-size: 0.9rem; color: #666;">
-            <span class="pub-authors" style="display: block; margin-bottom: 5px;">
-                M. D. Sagar, M. R. Puttaraja, G. K. Gowtham, R Naveen Kumar, R. S. Varun Kumar, B. C. Prasannakumara, Nehad Ali Shah
-            </span>
-            <span class="pub-journal" style="font-style: italic; color: #000;">
-                Archives of Computational Methods in Engineering
-            </span>
-        </div>
-                    <a href="https://doi.org/10.1007/s11831-025-10470-x" target="_blank" class="pub-link-btn" style="display: inline-flex; align-items: center; gap: 5px; color: #0056b3; text-decoration: none; font-weight: 500;">
-                <i class="ri-links-line"></i> LINK
-            </a>
-            </div>
-</div>
-            </div>
         </section>
 
     <!-- 2. Journal Publications -->
