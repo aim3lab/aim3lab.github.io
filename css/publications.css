@@ -36,3 +36,6 @@
 .cover-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; flex-shrink: 0; overflow: hidden; font-size: 11px; font-weight: 600; line-height: 1.4; color: #1a1a2e; }
 .cover-year { margin-top: auto; font-size: 11px; color: #666; }
 #books { scroll-margin-top: 110px; }
+.pub-lists { margin-bottom: 24px; }
+.cover-journal { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; flex-shrink: 0; overflow: hidden; }
+.cover-title { -webkit-line-clamp: 5; }
