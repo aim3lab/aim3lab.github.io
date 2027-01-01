@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/slickaa39.css?ver=2303229">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
 <link rel="stylesheet" href="css/splittingaa39.css?ver=2303229">
+<link rel="stylesheet" href="css/publications.css">
 
 
 <script src="js/jquery-1.12.4.minb519.js?ver=2304171"></script>
@@ -138,7 +139,13 @@ $(function(){
                     </li>
 
                     <li><a href="news.html">News</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
+                    <li class="nav-dropdown">
+                        <a href="gallery.html">Gallery <i class="ri-arrow-down-s-line"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="gallery.html#images">Images</a></li>
+                            <li><a href="gallery.html#videos">Videos</a></li>
+                        </ul>
+                    </li>
 
                     <li><a href="contact.html" class="nav-contact-btn">Contact</a></li>
 
@@ -216,7 +223,11 @@ $(function(){
             </div>
 
             <div class="mobile-menu-item">
-                <a href="gallery.html" class="mobile-menu-link">Gallery</a>
+                <h3 class="mobile-menu-title">Gallery</h3>
+                <ul>
+                    <li><a href="gallery.html#images">Images</a></li>
+                    <li><a href="gallery.html#videos">Videos</a></li>
+                </ul>
             </div>
 
             <div class="mobile-menu-item">
@@ -690,7 +701,15 @@ $(document).ready(function() {
 <section class="gallery-section">
     <div class="container mx-auto px-6 max-w-7xl">
 
-                    <div class="gallery-grid">
+        <nav class="pub-tabs" aria-label="Gallery sections">
+            <a href="#images" class="active">Images</a>
+            <a href="#videos">Videos</a>
+        </nav>
+
+        <div id="images-panel">
+            <div class="gallery-grid">
+                <!-- gallery:images -->
+                <!-- /gallery:images -->
                                     <div class="gallery-card">
                         <!-- Image Container -->
                         <div class="image-box" onclick="openModal('storage/gallery/EyVlSueieQagSTIsOM55q7XdNquat7eagdhlSERS.jpg', 'Book')">
@@ -766,9 +785,16 @@ $(document).ready(function() {
                             <h3 class="img-title">Gallery 01</h3>
                         </div>
                     </div>
-                            </div>
+            </div>
+        </div>
 
-            <!-- Pagination -->
+        <div id="videos-panel" hidden>
+            <div class="gallery-grid">
+                <!-- gallery:videos -->
+                <p class="gallery-empty">Videos are coming soon.</p>
+                <!-- /gallery:videos -->
+            </div>
+        </div>
 
     </div>
 </section>
@@ -880,6 +906,28 @@ $(document).ready(function() {
     font-weight: 600;
     color: #1a1a2e;
     line-height: 1.4;
+}
+
+/* Images and Videos sections */
+.gallery-section .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.video-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #1a1a2e;
+}
+.gallery-empty {
+    grid-column: 1 / -1;
+    padding: 48px 20px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    color: #666;
+    text-align: center;
 }
 
 /* Responsive */
@@ -1260,6 +1308,20 @@ $(function() {
 });
 </script>
 
-<script>function openModal(src) { window.open(src, '_blank'); }</script>
+<script>
+function openModal(src) { window.open(src, '_blank'); }
+
+// Show Images or Videos, depending on the address (#images or #videos)
+function showGallerySection() {
+    var videos = location.hash === '#videos';
+    document.getElementById('images-panel').hidden = videos;
+    document.getElementById('videos-panel').hidden = !videos;
+    document.querySelectorAll('.pub-tabs a').forEach(function (a) {
+        a.classList.toggle('active', (a.hash === '#videos') === videos);
+    });
+}
+window.addEventListener('hashchange', showGallerySection);
+showGallerySection();
+</script>
 </body>
 </html>
