@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Put the files in storage/gallery/images and storage/gallery/videos on gallery.html.
 
-File names become titles. YouTube videos are listed in videos/youtube.txt.
+File names become titles, unless titles.txt in the same folder gives another one.
+YouTube videos are listed in videos/youtube.txt.
 The newest files come first.
 """
 import re
@@ -37,7 +38,13 @@ def card(media, title):
 
 
 def title_and_url(f):
-    return re.sub(r"[_\s]+", " ", f.stem).strip(), quote(f.relative_to(ROOT).as_posix())
+    title = re.sub(r"[_\s]+", " ", f.stem).strip()
+    titles = f.parent / "titles.txt"
+    for line in titles.read_text("utf-8").splitlines() if titles.exists() else []:
+        name, _, text = line.partition("|")
+        if name.strip() == f.name and text.strip():
+            title = text.strip()
+    return title, quote(f.relative_to(ROOT).as_posix())
 
 
 def image_card(f):
