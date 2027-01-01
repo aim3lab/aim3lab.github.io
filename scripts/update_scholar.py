@@ -5,6 +5,7 @@ data/publications.json was filled from his Google Scholar profile. Scholar
 blocks automated requests, so new papers come from Crossref (crossref.org),
 matched by his full name. A new paper is added only if its journal is listed
 under "q1_journals" in that file: edit that list when journal rankings change.
+"top10_journals" (JIF percentile 90 or more in JCR) feeds the Highlighted page.
 
 The newest papers are also written into professor.html. Citation counts there
 are typed in by hand from Google Scholar.
@@ -113,6 +114,7 @@ def main():
 
     lines = lambda items: ",\n".join(json.dumps(i, ensure_ascii=False) for i in items)
     DATA.write_text('{\n"q1_journals": [\n' + lines(data["q1_journals"])
+                    + '\n],\n"top10_journals": [\n' + lines(data["top10_journals"])
                     + '\n],\n"papers": [\n' + lines(data["papers"]) + "\n]\n}\n", "utf-8")
 
     block = "\n".join(map(paper_html, data["papers"][:ON_PROFESSOR_PAGE]))
