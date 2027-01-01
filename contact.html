@@ -709,6 +709,10 @@ $(document).ready(function() {
                         <i class="ri-mail-line"></i>
                         <a href="mailto:nehadali199@yahoo.com">nehadali199@yahoo.com</a>
                     </li>
+                    <li>
+                        <i class="ri-mail-line"></i>
+                        <a href="mailto:adnanashique1@gmail.com">adnanashique1@gmail.com</a>
+                    </li>
                     <!-- <li>
                         <i class="ri-phone-line"></i>
                         <a href="tel:+82-2-XXXX-XXXX">+82-2-XXXX-XXXX</a>
@@ -730,7 +734,7 @@ $(document).ready(function() {
                 document.getElementById('contact-form').addEventListener('submit', function (e) {
                     e.preventDefault();
                     var f = this.elements;
-                    location.href = 'mailto:nehadali199@yahoo.com?subject=' +
+                    location.href = 'mailto:nehadali199@yahoo.com,adnanashique1@gmail.com?subject=' +
                         encodeURIComponent('AIM3 Lab website: message from ' + f.name.value) +
                         '&body=' + encodeURIComponent(f.message.value + '\n\n' + f.name.value + '\n' + f.email.value);
                 });
