@@ -1,0 +1,4 @@
+# Titles for uploaded videos. One per line: file name | title
+1.mp4 | The Marangoni Effect: What Sets a Liquid Surface in Motion?
+2.mp4 | The Heat Inside the T: Heater Layouts for Thermal Energy Storage
+3.mp4 | A Quarter Turn: How Orientation Changes Heat Flow
